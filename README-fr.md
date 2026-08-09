@@ -5,7 +5,7 @@
 </div>
 
 
-Bienvenue dans le dépôt All-jellyfin-media-server ! Ce dépôt contient tout ce dont vous avez besoin pour créer votre propre serveur média Jellyfin avec Sonarr, Radarr, Jellyseerr, Prowlarr, Jackett, qBittorrent et Gluetun (VPN) dans une configuration Docker Compose. Nous désignerons l’ensemble de ces conteneurs sous le nom **Isyrr** pour simplifier.
+Bienvenue dans le dépôt All-jellyfin-media-server ! Ce dépôt contient tout ce dont vous avez besoin pour créer votre propre serveur média Jellyfin avec Sonarr, Radarr, Seerr, Prowlarr, Jackett, qBittorrent et Gluetun (VPN) dans une configuration Docker Compose. Nous désignerons l’ensemble de ces conteneurs sous le nom **Isyrr** pour simplifier.
 
 ![](https://img.shields.io/github/stars/Morzomb/All-jellyfin-media-server.svg)
 ![](https://img.shields.io/github/forks/Morzomb/All-jellyfin-media-server.svg)
@@ -24,7 +24,7 @@ Bienvenue dans le dépôt All-jellyfin-media-server ! Ce dépôt contient tout c
   - [**Table des matières**](#table-des-matières)
   - [**À quoi sert Isyrr ?**](#à-quoi-sert-isyrr-)
     - [**Jellyfin**](#jellyfin)
-    - [**Jellyseerr**](#jellyseerr)
+    - [**Seerr**](#seerr)
     - [**Sonarr**](#sonarr)
     - [**Radarr**](#radarr)
     - [**Jackett**](#jackett)
@@ -83,7 +83,7 @@ Bienvenue dans le dépôt All-jellyfin-media-server ! Ce dépôt contient tout c
   - [**Jellyfin**](#jellyfin-1)
     - [**Configuration Initiale**](#configuration-initiale)
     - [**Ajouter des utilisateurs à Jellyfin**](#ajouter-des-utilisateurs-à-jellyfin)
-  - [**Jellyseerr**](#jellyseerr-1)
+  - [**Seerr**](#seerr-1)
     - [**Connexion / Configuration**](#connexion--configuration)
     - [**Intégration avec Radarr**](#intégration-avec-radarr)
     - [**Intégration avec Sonarr**](#intégration-avec-sonarr)
@@ -116,12 +116,15 @@ Isyrr utilise Docker et Docker Compose pour déployer les services. Les fichiers
     <img src="https://jellyfin.org/images/logo.svg" width="300" height="100"  style="margin: 15px 10px;">
 </div>
 
-### **Jellyseerr**
+### **Seerr**
 
-[Jellyseerr](https://github.com/Fallenbagel/jellyseerr) est une application open-source qui vous permet d'automatiser la gestion de votre serveur multimédia Jellyfin. Elle fonctionne en surveillant votre bibliothèque Jellyfin et en recherchant et téléchargeant automatiquement de nouveaux contenus en fonction de vos préférences. Jellyseerr prend en charge l'intégration avec divers autres outils, tels que Sonarr et Radarr, pour offrir une expérience fluide dans la gestion de votre collection multimédia.
+> [!IMPORTANT]
+> **Vous migrez depuis Jellyseerr ?** Jellyseerr a été renommé **Seerr** et déplacé vers `ghcr.io/seerr-team/seerr` ; l'ancienne image `fallenbagel/jellyseerr` n'est plus mise à jour. Pour migrer une installation existante : arrêtez le conteneur `jellyseerr`, renommez `configs/jellyseerr` en `configs/seerr`, lancez `chown -R 1000:1000 <chemin>/configs/seerr` (Seerr tourne en UID 1000, pas en root), puis `docker compose up -d`. Votre base de données et vos réglages sont migrés automatiquement au premier démarrage.
+
+[Seerr](https://github.com/seerr-team/seerr) (anciennement Jellyseerr) est une application open-source qui vous permet d'automatiser la gestion de votre serveur multimédia Jellyfin. Elle fonctionne en surveillant votre bibliothèque Jellyfin et en recherchant et téléchargeant automatiquement de nouveaux contenus en fonction de vos préférences. Seerr prend en charge l'intégration avec divers autres outils, tels que Sonarr et Radarr, pour offrir une expérience fluide dans la gestion de votre collection multimédia.
 
 <div style="text-align: center"> 
-    <img src="https://raw.githubusercontent.com/Fallenbagel/jellyseerr/develop/public/logo_full.svg" width="300" height="100" style="margin: 15px 10px;"> 
+    <img src="https://raw.githubusercontent.com/seerr-team/seerr/develop/public/logo_full.svg" width="300" height="100" style="margin: 15px 10px;"> 
 </div>
 
 ### **Sonarr**
@@ -610,7 +613,7 @@ De mon côté, cela m'affiche une adresse IP en Belgique :
 
 - **Système d'exploitation supporté** : Debian 12+, Ubuntu LTS 22.x ou 24.x, ou Raspbian
 - **Matériel** : Minimum 4 cœurs de CPU et 8 Go de RAM (16 Go recommandés pour le transcodage 4K)
-- **Réseau** : Ports TCP ouverts 8096 (Jellyfin), 5055 (Jellyseerr), 8989 (Sonarr), 7878 (Radarr), 9696 (Prowlarr), 9117 (Jackett), 8080 (qBittorrent)
+- **Réseau** : Ports TCP ouverts 8096 (Jellyfin), 5055 (Seerr), 8989 (Sonarr), 7878 (Radarr), 9696 (Prowlarr), 9117 (Jackett), 8080 (qBittorrent)
 - **Logiciels** : Docker & Docker Compose installés, paquets `wget` et `sudo`
 - **GPU** (optionnel) : GPU NVIDIA avec pilotes installés pour le transcodage matériel (Offre 3 uniquement)
 - **VPN** (optionnel) : Identifiants de compte NordVPN ou ProtonVPN pour les téléchargements sécurisés
@@ -1152,11 +1155,11 @@ Si vous souhaitez que d'autres utilisateurs aient accès à votre serveur Jellyf
 
 ---
 
-## **Jellyseerr**
+## **Seerr**
 
 ### **Connexion / Configuration**
 
-1. Ouvrez l'interface Web et, dans l'écran **Bienvenue sur Jellyseerr**, sélectionnez **Utiliser votre compte Jellyfin**.
+1. Ouvrez l'interface Web et, dans l'écran **Bienvenue sur Seerr**, sélectionnez **Utiliser votre compte Jellyfin**.
 2. Remplissez les informations comme suit :
    - **URL Jellyfin** : `http://jellyfin:8096/`
    - **Adresse Email** : `<votre adresse email>`

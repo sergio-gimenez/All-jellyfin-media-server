@@ -20,14 +20,15 @@
           expandOneStreamToTwoRows: false
           
 - Requests & Indexers:
-    - Jellyseerr:
-        icon: sh-jellyseerr
+    - Seerr:
+        icon: sh-seerr
         href: http://{{HOMEPAGE_VAR_SERVER_IP}}:5055
         description: Media requests
-        container: jellyseerr
+        container: seerr
         widget:
+          # Homepage's widget id is still called "jellyseerr"; it works with Seerr
           type: jellyseerr
-          url: http://jellyseerr:5055
+          url: http://seerr:5055
           key: API_Key_HERE
 
     - Prowlarr:

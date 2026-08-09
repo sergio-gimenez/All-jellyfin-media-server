@@ -508,12 +508,15 @@ generate_docker_command
 CURRENT_PATH=$(grep COMMON_PATH "$ENV_FILE" | cut -d '=' -f2)
 [ -z "$CURRENT_PATH" ] && CURRENT_PATH="/home/$USER/data"
 
-mkdir -p "$CURRENT_PATH/configs/"{qbittorrent,prowlarr,jackett,sonarr,radarr,jellyfin,jellyseerr,gluetun}
+mkdir -p "$CURRENT_PATH/configs/"{qbittorrent,prowlarr,jackett,sonarr,radarr,jellyfin,seerr,gluetun}
 mkdir -p "$CURRENT_PATH/qbittorrent/downloads"
 mkdir -p "$CURRENT_PATH/sonarr/tv"
 mkdir -p "$CURRENT_PATH/radarr/movies"
 [ "$INSTALL_HOMEPAGE" == "true" ] && mkdir -p "$CURRENT_PATH/configs/homepage"
 [ "$INSTALL_BAZARR" == "true" ] && mkdir -p "$CURRENT_PATH/configs/bazarr"
+
+# Seerr runs as the "node" user (UID 1000), not root
+chown -R 1000:1000 "$CURRENT_PATH/configs/seerr" 2>/dev/null || sudo chown -R 1000:1000 "$CURRENT_PATH/configs/seerr"
 
 show_success "Directories created"
 
@@ -756,7 +759,7 @@ if [ "$DO_HARVEST" == "true" ]; then
     moissonner "Radarr" "$DATA_PATH/configs/radarr/config.xml" "xml"
     moissonner "Sonarr" "$DATA_PATH/configs/sonarr/config.xml" "xml"
     moissonner "Prowlarr" "$DATA_PATH/configs/prowlarr/config.xml" "xml"
-    moissonner "Jellyseerr" "$DATA_PATH/configs/jellyseerr/settings.json" "json"
+    moissonner "Seerr" "$DATA_PATH/configs/seerr/settings.json" "json"
     moissonner "Jackett" "$DATA_PATH/configs/jackett/Jackett/ServerConfig.json" "json"
 
     box_section "Service Configuration"
@@ -935,7 +938,7 @@ separator_full
 echo ""
 echo -e "${BOLD}Access to services:${NC}"
 echo -e "  ${CYAN}Jellyfin${NC}......... http://${LOCAL_IP}:8096"
-echo -e "  ${CYAN}Jellyseerr${NC}....... http://${LOCAL_IP}:5055"
+echo -e "  ${CYAN}Seerr${NC}............ http://${LOCAL_IP}:5055"
 echo -e "  ${CYAN}Sonarr${NC}........... http://${LOCAL_IP}:8989"
 echo -e "  ${CYAN}Radarr${NC}........... http://${LOCAL_IP}:7878"
 echo -e "  ${CYAN}Prowlarr${NC}......... http://${LOCAL_IP}:9696"
