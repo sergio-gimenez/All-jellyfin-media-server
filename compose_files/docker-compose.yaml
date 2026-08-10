@@ -107,6 +107,16 @@ services:
       - ${COMMON_PATH}/radarr/movies:/data/movies
       - ${COMMON_PATH}/qbittorrent/downloads:/data/media_downloads
     restart: unless-stopped
+    # Intel Quick Sync (VAAPI/QSV) passthrough for hardware transcoding.
+    # Required for image-based subtitle burn-in and HEVC 10-bit transcodes.
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+      - /dev/dri/card0:/dev/dri/card0
+    # GIDs of the render/video groups on the Docker host - check with
+    # `getent group render video` and adjust if they differ.
+    group_add:
+      - "992"
+      - "44"
   jellyseerr:
     image: fallenbagel/jellyseerr:latest
     container_name: jellyseerr
